@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Dashboard financiero con indicadores del mercado, monedas, gráficos y noticias para tomar decisiones informadas."
+    />
+    <meta
+      name="keywords"
+      content="dashboard financiero, índices bursátiles, mercados, monedas, noticias financieras, inversiones"
+    />
+    <meta name="theme-color" content="#050b16" />
+    <title>FinanzaVista | Dashboard Financiero</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+    <header class="topbar" aria-label="Encabezado principal">
+      <div class="container topbar-inner">
+        <div class="brand" aria-label="FinanzaVista logo">
+          <div class="brand-mark">F</div>
+          <span>FinanzaVista</span>
+        </div>
+
+        <nav class="nav" aria-label="Navegación principal">
+          <a href="#overview">Resumen</a>
+          <a href="#indices">Índices</a>
+          <a href="#monedas">Monedas</a>
+          <a href="#analisis">Análisis</a>
+          <a href="#noticias">Noticias</a>
+        </nav>
+
+        <div class="top-actions">
+          <button class="btn btn-ghost" type="button" aria-label="Ver cartera personal">Mi cartera</button>
+          <button class="btn btn-primary" type="button" aria-label="Acceder a alertas de mercado">Alertas</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="main-title">
+      <div class="container hero-shell">
+        <div class="panel hero-copy">
+          <div class="eyebrow">Mercado hoy</div>
+          <h1 id="main-title">Información financiera para decisiones con contexto.</h1>
+          <p class="lead">
+            Sigue el comportamiento de los principales índices, divisas y activos con análisis claro,
+            noticias relevantes y herramientas para evaluar tendencias antes de tomar decisiones.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button">Ver resumen</button>
+            <button class="btn btn-ghost" type="button">Descargar reporte</button>
+          </div>
+
+          <div class="mini-stats" aria-label="Resumen rápido de mercados">
+            <div class="mini-card">
+              <div class="mini-label">Capitalización</div>
+              <div class="mini-value positive">+1.42%</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-label">Nasdaq</div>
+              <div class="mini-value positive">+1.67%</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-label">USD/ARS</div>
+              <div class="mini-value negative">-0.83%</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="panel hero-visual" aria-label="Resumen del mercado">
+          <div class="market-ticker" aria-live="polite">
+            <div>
+              <div class="ticker-label">Índice MSCI</div>
+              <div class="ticker-value">6.420,12</div>
+            </div>
+            <div class="ticker-change positive">+0.88%</div>
+          </div>
+
+          <div class="mini-chart" aria-labelledby="chart-title-hero">
+            <div class="chart-title" id="chart-title-hero">
+              <span>Rendimiento 7D</span>
+              <span class="positive">+3.6%</span>
+            </div>
+            <canvas id="heroChart" aria-label="Gráfico de rendimiento de mercado en los últimos 7 días"></canvas>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <main id="main-content">
+      <div class="container">
+        <section class="metrics-grid" id="cryptos" aria-label="Principales criptomonedas">
+          <!-- Los datos se cargarán aquí dinámicamente con JavaScript -->
+        </section>
+
+        <div class="content-grid" id="overview">
+          <section class="panel section-panel" aria-labelledby="indices-heading">
+            <div class="section-header">
+              <h2 id="indices-heading">Índices principales</h2>
+              <span class="section-chip">Actualizado 09:42</span>
+            </div>
+
+            <table class="market-table" aria-label="Tabla de índices principales">
+              <thead>
+                <tr>
+                  <th scope="col">Índice</th>
+                  <th scope="col">Último (USD)</th>
+                  <th scope="col">Variación.</th>
+                  <th scope="col">Var. Valor (USD)</th>
+                  <th scope="col">Movimiento</th>
+                </tr>
+              </thead>
+              <tbody id="marketTableBody">
+              </tbody>
+            </table>
+          </section>
+
+          <aside class="info-stack" aria-label="Lista de seguimiento y noticias rápidas">
+            <section class="panel section-panel" aria-labelledby="watchlist-heading">
+              <div class="section-header">
+                <h2 id="watchlist-heading">Watchlist</h2>
+                <span class="section-chip">Hoy</span>
+              </div>
+              <ul class="watchlist" id="watchlist"></ul>
+            </section>
+
+            <section class="panel section-panel" aria-labelledby="news-heading" id="noticias">
+              <div class="section-header">
+                <h2 id="news-heading">Noticias</h2>
+                <span class="section-chip">Mercado</span>
+              </div>
+              <ul class="news-list" id="newsList"></ul>
+            </section>
+          </aside>
+        </div>
+
+        <div class="bottom-grid" id="monedas">
+          <section class="panel section-panel" aria-labelledby="fx-heading">
+            <div class="section-header">
+              <h2 id="fx-heading">Monedas y divisas</h2>
+              <span class="section-chip">Hoy</span>
+            </div>
+
+            <table class="market-table" aria-label="Tabla de monedas y divisas">
+              <thead>
+                <tr>
+                  <th scope="col">Par</th>
+                  <th scope="col">Precio</th>
+                  <th scope="col">Cambio</th>
+                  <th scope="col">Rango</th>
+                </tr>
+              </thead>
+              <tbody id="fxTableBody"></tbody>
+            </table>
+          </section>
+
+          <section class="panel section-panel" id="analisis" aria-labelledby="agenda-heading">
+            <div class="section-header">
+              <h2 id="agenda-heading">Agenda económica</h2>
+              <span class="section-chip">Próximos eventos</span>
+            </div>
+
+            <ul class="calendar-list">
+              <li class="calendar-item">
+                <div class="date-box">14</div>
+                <div>
+                  <strong>Inflación CPI</strong>
+                  <small>EE. UU. · 15:30</small>
+                </div>
+                <span class="pill pill-up">Alta</span>
+              </li>
+              <li class="calendar-item">
+                <div class="date-box">17</div>
+                <div>
+                  <strong>Reunión BCE</strong>
+                  <small>Eurozona · 12:00</small>
+                </div>
+                <span class="pill pill-neutral">Media</span>
+              </li>
+              <li class="calendar-item">
+                <div class="date-box">21</div>
+                <div>
+                  <strong>Ventas minoristas</strong>
+                  <small>Europa · 10:00</small>
+                </div>
+                <span class="pill pill-up">Clave</span>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <section class="panel section-panel section-surface" aria-labelledby="performance-heading">
+          <div class="section-header">
+            <h2 id="performance-heading">Rendimiento comparado</h2>
+            <span class="section-chip">Últimos 12 meses</span>
+          </div>
+
+          <div class="chart-panel">
+            <div class="legend" aria-label="Leyenda del gráfico">
+              <span class="legend-item"><span class="dot dot-blue"></span>Índices</span>
+              <span class="legend-item"><span class="dot dot-green"></span>Renta variable</span>
+              <span class="legend-item"><span class="dot dot-violet"></span>Bonos</span>
+            </div>
+            <canvas id="comparisonChart" width="1200" height="320" aria-label="Gráfico comparativo de rendimiento por categorías financieras"></canvas>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">© 2026 FinanzaVista. Información de mercado para análisis y toma de decisiones informadas.</div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
