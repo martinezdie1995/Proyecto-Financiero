@@ -1,3 +1,5 @@
+
+
 ///Noticias
 async function cargarNoticias() {
     try {
@@ -241,10 +243,10 @@ function renderizarDivisas(datos) {
     
     return `
       <tr>
-        <td>${divisa.name}</td>
-        <td>${divisa.price.toFixed(4)}</td>
+        <td>${divisa.name} (ARS$)</td>
+        <td>${divisa.price.toFixed(2)}</td>
         <td class="${claseMovimiento}">${signo}${divisa.price_movement.percentage.toFixed(2)}%</td>
-        <td>${divisa.price_movement.value.toFixed(4)}</td>
+        <td>${divisa.price_movement.value.toFixed(2)}</td>
       </tr>
     `;
   }).join("");
@@ -256,9 +258,364 @@ async function iniciarDivisas() {
   const datos = await cargarDivisas();
   if(validarDivisas(datos) === true) {
     renderizarDivisas(datos);
+  
   }
 }
 
 iniciarDivisas();
 
-iniciarDivisas();
+
+async function cargarComoddities() {
+
+
+    try {
+        const response = await fetch("http://localhost:3000/api/comodities");
+
+        console.log("2. El fetch terminó");
+        console.log("Status:", response.status);
+
+        const data = await response.json();
+
+        console.log("3. Datos recibidos:");
+        console.log(data);
+
+    } catch (error) {
+        console.error("4. Ocurrió un error:", error);
+    }
+}
+
+cargarComoddities();
+
+const datosAcciones = {
+    AAPL: {
+        nombre: "Apple",
+        precios: [225, 227, 226, 230, 229, 232, 234],
+        precioActual: 234,
+        variacion: "+2.45%"
+    },
+
+    MSFT: {
+        nombre: "Microsoft",
+        precios: [505, 507, 510, 508, 512, 515, 518],
+        precioActual: 518,
+        variacion: "+1.87%"
+    },
+
+    NVDA: {
+        nombre: "NVIDIA",
+        precios: [181, 184, 182, 187, 189, 191, 195],
+        precioActual: 195,
+        variacion: "+3.21%"
+    },
+
+    AMZN: {
+        nombre: "Amazon",
+        precios: [228, 230, 229, 232, 235, 234, 238],
+        precioActual: 238,
+        variacion: "+2.76%"
+    },
+
+    GOOGL: {
+        nombre: "Google",
+        precios: [201, 203, 202, 205, 207, 206, 209],
+        precioActual: 209,
+        variacion: "+1.94%"
+    }
+};
+
+const canvas = document.getElementById("graficoAcciones");
+
+const grafico = new Chart(canvas, {
+    type: "line",
+
+    data: {
+        labels: [
+            "09:30",
+            "10:00",
+            "10:30",
+            "11:00",
+            "11:30",
+            "12:00",
+            "12:30"
+        ],
+
+        datasets: [{
+            label: "Apple",
+            data: datosAcciones.AAPL.precios,
+
+            borderWidth: 2,
+
+            tension: 0.4,
+
+            fill: true,
+
+            pointRadius: 3
+        }]
+    },
+
+    options: {
+        responsive: true,
+
+        maintainAspectRatio: false,
+
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+
+        scales: {
+            y: {
+                beginAtZero: false
+            }
+        }
+    }
+});
+
+const selectorAccion = document.getElementById("selectorAccion");
+
+const precioActual = document.getElementById("precioActual");
+
+const variacion = document.getElementById("variacion");
+
+selectorAccion.addEventListener("change", () => {
+
+    const simbolo = selectorAccion.value;
+
+    const accion = datosAcciones[simbolo];
+
+    grafico.data.datasets[0].label = accion.nombre;
+
+    grafico.data.datasets[0].data = accion.precios;
+
+    precioActual.textContent = `$${accion.precioActual.toFixed(2)}`;
+
+    variacion.textContent = accion.variacion;
+
+    grafico.update();
+});
+
+
+async function cargarEmpresasTabla() {
+
+    try {
+
+        const respuesta = await fetch("/api/empresas");
+
+        if (!respuesta.ok) {
+            throw new Error(`HTTP ${respuesta.status}`);
+        }
+
+        const empresas = await respuesta.json();
+
+        console.log("Empresas recibidas:", empresas);
+
+        renderizarEmpresasTabla(empresas);
+
+    } catch (error) {
+
+        console.error(
+            "No se pudieron cargar las empresas:",
+            error
+        );
+    }
+}
+
+cargarEmpresasTabla();
+
+function renderizarEmpresasTabla(resultados) {
+
+    const tabla = document.getElementById("companiesWidget");
+
+    tabla.innerHTML = "";
+
+    resultados.forEach(empresa => {
+
+        const datos = empresa.datos;
+
+        const fila = document.createElement("tr");
+
+        fila.innerHTML = `
+            <td>
+                <div class="company-symbol">
+
+                    <div class="company-symbol-badge">
+                        ${empresa.symbol.substring(0, 2)}
+                    </div>
+
+                    <div class="company-name">
+                        <strong>${empresa.symbol}</strong>
+                        <small>Acción</small>
+                    </div>
+
+                </div>
+            </td>
+
+            <td>
+                $${Number(datos.close).toFixed(2)}
+            </td>
+
+            <td>
+                $${Number(datos.open).toFixed(2)}
+            </td>
+
+            <td>
+                $${Number(datos.high).toFixed(2)}
+            </td>
+
+            <td>
+                $${Number(datos.low).toFixed(2)}
+            </td>
+        `;
+
+        tabla.appendChild(fila);
+    });
+}
+
+
+
+async function cargarDolares() {
+
+  try {
+    const response = await fetch("https://dolarapi.com/v1/dolares");
+
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    console.log("DATOS:", data);
+    renderizarDolares(data);
+  } catch (error) {
+    console.error("ERROR:", error);
+  }
+}
+
+cargarDolares();
+
+function renderizarDolares(data){
+  const cuerpoTabla = document.getElementById("cuerpo-tabla-dolares");
+  cuerpoTabla.innerHTML = "";
+  data.forEach(dolar => {
+    const fila = document.createElement("tr");
+    fila.innerHTML=`
+    <td>${dolar.nombre}</td>
+    <td>${dolar.compra}</td>
+    <td>${dolar.venta}</td>
+    `
+
+    cuerpoTabla.appendChild(fila);
+
+  });
+  
+}
+
+let graficoRiesgoPais;
+
+const selectPeriodo = document.getElementById("selectPeriodo");
+
+
+async function cargarRiesgoPais() {
+
+  try {
+
+    const response = await fetch(
+      "https://api.argentinadatos.com/v1/finanzas/indices/riesgo-pais"
+    );
+
+    const data = await response.json();
+
+    console.log("Riesgo País:", data);
+
+    renderizarGraficoRiesgoPais(data);
+
+  } catch (error) {
+
+    console.log(
+      "No se pudieron cargar los datos de Riesgo País",
+      error
+    );
+
+  }
+}
+
+
+function agruparPorPeriodo(data) {
+
+
+  let cantidadDias;
+
+  if (selectPeriodo.value === "1M") {
+
+    cantidadDias = 30;
+
+  } else if (selectPeriodo.value === "3M") {
+
+    cantidadDias = 90;
+
+  } else if (selectPeriodo.value === "6M") {
+
+    cantidadDias = 180;
+
+  } else if (selectPeriodo.value === "12M") {
+
+    cantidadDias = 365;
+
+  }
+
+
+  return data
+    .slice(-cantidadDias)
+    .map(item => ({
+      fecha:item.fecha,
+      valor:item.valor
+    }));
+}
+
+
+function renderizarGraficoRiesgoPais(data) {
+
+  const grafico = document.getElementById("comparisonChart");
+
+  const datosPeriodo = agruparPorPeriodo(data);
+
+  const titulos = datosPeriodo.map(item => item.fecha);
+
+  const valores = datosPeriodo.map(item => item.valor);
+
+
+  if (graficoRiesgoPais) {
+    graficoRiesgoPais.destroy();
+  }
+
+
+  graficoRiesgoPais = new Chart(grafico, {
+
+    type: "line",
+
+    data: {
+
+      labels: titulos,
+
+      datasets: [{
+        label: "Riesgo País",
+        data: valores
+      }]
+
+    }
+
+  });
+
+}
+
+
+selectPeriodo.addEventListener("change", () => {
+
+  cargarRiesgoPais();
+
+});
+
+
+cargarRiesgoPais();

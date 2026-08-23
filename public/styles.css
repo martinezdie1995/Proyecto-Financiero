@@ -38,6 +38,8 @@ body {
     linear-gradient(180deg, #050b16 0%, #091827 100%);
   color: var(--text);
   line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 img,
@@ -303,6 +305,7 @@ h1 {
 
 .mini-chart {
   flex: 1;
+
   min-height: 240px;
   padding: 1rem;
   border-radius: 18px;
@@ -316,14 +319,15 @@ h1 {
   gap: 1rem;
   color: var(--muted);
   font-size: 0.75rem;
+  
   text-transform: uppercase;
   letter-spacing: 0.08em;
   margin-bottom: 0.7rem;
 }
 
 canvas {
-  width: 100%;
-  height: 170px;
+  display: block;
+  max-width: 100%;
   border-radius: 12px;
 }
 
@@ -333,8 +337,8 @@ main {
 
 .metrics-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.9rem;
   margin-bottom: 1.2rem;
 }
 
@@ -342,8 +346,11 @@ main {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 1.15rem 1rem;
+  gap: 0.8rem;
+  min-height: 120px;
+  padding: 1rem 0.9rem;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.74));
+  border: 1px solid rgba(148, 163, 184, 0.14);
 }
 
 .metric-name {
@@ -380,6 +387,71 @@ main {
   color: var(--danger);
 }
 
+.companies-panel {
+  margin-bottom: 1rem;
+}
+
+.companies-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.company-card {
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(148, 163, 184, 0.04);
+}
+
+.company-card-header,
+.company-breakdown {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.company-card-header strong {
+  font-size: 1.1rem;
+}
+
+.company-card-header span,
+.company-breakdown {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.company-score {
+  margin: 0.8rem 0 0.45rem;
+  color: var(--primary);
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.company-meter {
+  height: 0.4rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.company-meter span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--primary), var(--success));
+}
+
+.company-breakdown {
+  margin-top: 0.65rem;
+}
+
+.empty-state {
+  margin: 0;
+  color: var(--muted);
+}
+
 .content-grid,
 .bottom-grid {
   display: grid;
@@ -388,7 +460,7 @@ main {
 }
 
 .section-panel {
-  padding: 1.2rem;
+  padding: 1rem 1.05rem;
 }
 
 .section-header {
@@ -425,9 +497,10 @@ main {
 
 .market-table th,
 .market-table td {
-  padding: 0.9rem 0.55rem;
+  padding: 0.8rem 0.55rem;
   text-align: left;
   border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
 }
 
 .market-table th {
@@ -466,7 +539,7 @@ main {
 
 .info-stack {
   display: grid;
-  gap: 1rem;
+  gap: 0.85rem;
 }
 
 .watchlist,
@@ -476,7 +549,58 @@ main {
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 0.8rem;
+  gap: 0.7rem;
+}
+
+.news-card {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 0.7rem;
+  align-items: start;
+  padding: 0.7rem;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: linear-gradient(180deg, rgba(148, 163, 184, 0.04), rgba(15, 23, 42, 0.2));
+}
+
+.news-card img {
+  width: 100%;
+  height: 88px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.news-content {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.news-source {
+  color: var(--primary);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.news-content h3 {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.news-content p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.news-content a {
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 700;
 }
 
 .watch-item,
@@ -604,6 +728,14 @@ main {
   .metrics-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .companies-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .news-card {
+    grid-template-columns: 100px minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 700px) {
@@ -618,7 +750,8 @@ main {
   }
 
   .mini-stats,
-  .metrics-grid {
+  .metrics-grid,
+  .companies-grid {
     grid-template-columns: 1fr;
   }
 
@@ -633,4 +766,586 @@ main {
     display: block;
     overflow-x: auto;
   }
+}
+
+
+
+/* =========================================================
+   GRÁFICO DE ACCIONES
+   ========================================================= */
+
+.panel-acciones {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1rem;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(6, 15, 28, 0.9),
+      rgba(15, 23, 42, 0.9)
+    );
+  overflow: hidden;
+}
+
+/* Encabezado */
+
+.acciones-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.acciones-header h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.acciones-header p {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+/* Selector */
+
+#selectorAccion {
+  min-width: 120px;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  outline: none;
+  background: rgba(148, 163, 184, 0.06);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+#selectorAccion:hover,
+#selectorAccion:focus {
+  border-color: rgba(94, 234, 212, 0.45);
+  background: rgba(94, 234, 212, 0.06);
+}
+
+#selectorAccion option {
+  background: #0f172a;
+  color: var(--text);
+}
+
+/* Información de la acción */
+
+.acciones-info {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(148, 163, 184, 0.035);
+  flex-shrink: 0;
+}
+
+.acciones-info div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.acciones-info span {
+  color: var(--muted);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.acciones-info strong {
+  color: var(--text);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+#variacion {
+  color: var(--success);
+}
+
+/* Área del gráfico */
+
+.grafico-container {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 180px;
+  overflow: hidden;
+}
+
+/*
+   Importante:
+   No usamos el height global de canvas: 170px.
+   Chart.js controla el tamaño dentro de este contenedor.
+*/
+
+.grafico-container canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Texto demostrativo */
+
+.leyenda {
+  position: absolute;
+  bottom: 0.15rem;
+  left: 0;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.62rem;
+  opacity: 0.65;
+  pointer-events: none;
+  padding-left: 25px;;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+  .panel-acciones {
+    padding: 0.8rem;
+  }
+
+  .acciones-header {
+    align-items: flex-start;
+  }
+
+  .acciones-header h2 {
+    font-size: 0.95rem;
+  }
+
+  .acciones-header p {
+    font-size: 0.7rem;
+  }
+
+  #selectorAccion {
+    min-width: 100px;
+    font-size: 0.75rem;
+  }
+
+  .acciones-info {
+    gap: 1.2rem;
+  }
+
+  .acciones-info strong {
+    font-size: 1rem;
+  }
+
+  .grafico-container {
+    min-height: 160px;
+  }
+}
+
+.color {
+  color:rgb(101, 233, 101);
+
+
+}
+
+
+
+
+
+/* =========================================================
+   TABLA DE ACCIONES PRINCIPALES
+   ========================================================= */
+
+.companies-market-panel {
+  margin-top: 1rem;
+}
+
+/* Contenedor de la tabla */
+
+.companies-market-panel .market-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* Encabezados */
+
+.companies-market-panel .market-table th {
+  padding: 0.85rem 0.75rem;
+  color: var(--muted);
+  background: rgba(148, 163, 184, 0.035);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+/* Primera celda del encabezado */
+
+.companies-market-panel .market-table th:first-child {
+  border-radius: 10px 0 0 10px;
+}
+
+/* Última celda del encabezado */
+
+.companies-market-panel .market-table th:last-child {
+  border-radius: 0 10px 10px 0;
+}
+
+/* Celdas */
+
+.companies-market-panel .market-table td {
+  padding: 0.9rem 0.75rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  color: var(--text);
+  font-size: 0.88rem;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* Última fila */
+
+.companies-market-panel .market-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Hover */
+
+.companies-market-panel .market-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.companies-market-panel .market-table tbody tr:hover {
+  background: rgba(94, 234, 212, 0.035);
+}
+
+/* Nombre / símbolo */
+
+.companies-market-panel .market-table td:first-child {
+  font-weight: 800;
+}
+
+/* Símbolo de empresa */
+
+.companies-market-panel .market-table td:first-child strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+/* Pequeño indicador antes del símbolo */
+
+.companies-market-panel .market-table td:first-child strong::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 10px rgba(94, 234, 212, 0.45);
+}
+
+/* Precio de cierre */
+
+.companies-market-panel .market-table td:nth-child(2) {
+  font-weight: 800;
+  color: var(--text);
+}
+
+/* Apertura */
+
+.companies-market-panel .market-table td:nth-child(3) {
+  color: var(--muted);
+}
+
+/* Máximo */
+
+.companies-market-panel .market-table td:nth-child(4) {
+  color: var(--success);
+  font-weight: 700;
+}
+
+/* Mínimo */
+
+.companies-market-panel .market-table td:nth-child(5) {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+/* =========================================================
+   BADGE DEL SÍMBOLO
+   ========================================================= */
+
+.company-symbol {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.company-symbol-badge {
+  width: 2.1rem;
+  height: 2.1rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: rgba(94, 234, 212, 0.1);
+  border: 1px solid rgba(94, 234, 212, 0.15);
+  color: var(--primary);
+  font-size: 0.68rem;
+  font-weight: 900;
+}
+
+/* Nombre de la empresa */
+
+.company-name {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.company-name strong {
+  color: var(--text);
+  font-size: 0.88rem;
+}
+
+.company-name small {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 500;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+  .companies-market-panel {
+    overflow: hidden;
+  }
+
+  .companies-market-panel .market-table {
+    min-width: 650px;
+  }
+
+  .companies-market-panel {
+    overflow-x: auto;
+  }
+
+  .companies-market-panel .section-header {
+    min-width: 650px;
+  }
+}
+
+/* =========================================================
+   COTIZACIÓN DEL DÓLAR
+   ========================================================= */
+
+.dolar-panel {
+  margin-top: 1rem;
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------
+   TABLA
+   --------------------------------------------------------- */
+
+#tabla-dolares {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* ---------------------------------------------------------
+   CONTENEDOR RESPONSIVE
+   --------------------------------------------------------- */
+
+.dolar-panel .tabla-responsive {
+  width: 100%;
+  overflow-x: auto;
+
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 16px;
+
+  background: rgba(6, 15, 28, 0.35);
+}
+
+/* ---------------------------------------------------------
+   ENCABEZADO
+   --------------------------------------------------------- */
+
+#tabla-dolares thead {
+  background: rgba(148, 163, 184, 0.035);
+}
+
+#tabla-dolares th {
+  padding: 0.85rem 1rem;
+
+  color: var(--muted);
+
+  font-size: 0.68rem;
+  font-weight: 800;
+
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  text-align: left;
+
+  border-bottom: 1px solid var(--line);
+}
+
+#tabla-dolares th:first-child {
+  border-radius: 14px 0 0 0;
+}
+
+#tabla-dolares th:last-child {
+  border-radius: 0 14px 0 0;
+}
+
+/* ---------------------------------------------------------
+   CELDAS
+   --------------------------------------------------------- */
+
+#tabla-dolares td {
+  padding: 0.95rem 1rem;
+
+  color: var(--text);
+
+  font-size: 0.88rem;
+
+  border-bottom: 1px solid rgba(148, 163, 184, 0.09);
+
+  transition:
+    background 0.2s ease,
+    padding-left 0.2s ease;
+}
+
+#tabla-dolares tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ---------------------------------------------------------
+   HOVER
+   --------------------------------------------------------- */
+
+#tabla-dolares tbody tr {
+  transition: background 0.2s ease;
+}
+
+#tabla-dolares tbody tr:hover {
+  background: rgba(94, 234, 212, 0.035);
+}
+
+/* ---------------------------------------------------------
+   TIPO DE DÓLAR
+   --------------------------------------------------------- */
+
+#tabla-dolares td:first-child {
+  font-weight: 800;
+}
+
+#tabla-dolares td:first-child::before {
+  content: "";
+
+  display: inline-block;
+
+  width: 7px;
+  height: 7px;
+
+  margin-right: 0.65rem;
+
+  vertical-align: middle;
+
+  border-radius: 50%;
+
+  background: var(--primary);
+
+  box-shadow:
+    0 0 8px rgba(94, 234, 212, 0.45);
+}
+
+/* ---------------------------------------------------------
+   COMPRA
+   --------------------------------------------------------- */
+
+#tabla-dolares td:nth-child(2) {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------
+   VENTA
+   --------------------------------------------------------- */
+
+#tabla-dolares td:nth-child(3) {
+  color: var(--primary);
+  font-weight: 800;
+}
+
+/* ---------------------------------------------------------
+   FILA BLUE
+   --------------------------------------------------------- */
+
+#tabla-dolares tbody tr:nth-child(2) {
+  background: rgba(139, 92, 246, 0.025);
+}
+
+#tabla-dolares tbody tr:nth-child(2) td:first-child::before {
+  background: var(--secondary);
+
+  box-shadow:
+    0 0 9px rgba(139, 92, 246, 0.55);
+}
+
+/* ---------------------------------------------------------
+   RESPONSIVE
+   --------------------------------------------------------- */
+
+@media (max-width: 700px) {
+
+  .dolar-panel .section-header {
+    align-items: flex-start;
+  }
+
+  .dolar-panel .section-header h2 {
+    font-size: 1rem;
+  }
+
+  #tabla-dolares {
+    min-width: 450px;
+  }
+
+  #tabla-dolares th {
+    padding: 0.75rem 0.8rem;
+    font-size: 0.64rem;
+  }
+
+  #tabla-dolares td {
+    padding: 0.8rem;
+    font-size: 0.82rem;
+  }
+
 }

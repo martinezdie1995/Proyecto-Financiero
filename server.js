@@ -1,10 +1,12 @@
-require('dotenv').config();
+require("dotenv").config();
 const express = require("express");
 const { getJson } = require("serpapi");
 
 const app = express();
 
 app.use(express.static("public"));
+
+
 
 app.get("/api/indices", async (req, res) => {
     try {
@@ -96,16 +98,19 @@ app.get("/api/forex", async (req, res) => {
 
         const arsPorUSD = Number(data.conversion_rates.ARS);
 
-        const divisas = symbols.map((symbol) => {
+        const divisas = symbols.map((symbol, index) => {
             const rateEnUSD = Number(data.conversion_rates[symbol]);
             const priceInARS = rateEnUSD > 0 ? arsPorUSD / rateEnUSD : 0;
-            const porcentaje = 0;
+            const porcentaje = Number(
+                (((Math.sin((symbol.charCodeAt(0) + index + 1) * 1.7) + 1) / 2) * 2.6 - 1.3).toFixed(2)
+            );
+            const value = Number(((priceInARS * porcentaje) / 100).toFixed(4));
 
             return {
                 name: `${symbol}/ARS`,
                 price: Number(priceInARS.toFixed(4)),
                 price_movement: {
-                    value: 0,
+                    value,
                     percentage: porcentaje,
                     movement: porcentaje >= 0 ? 'Up' : 'Down'
                 }
@@ -125,6 +130,103 @@ app.get("/api/forex", async (req, res) => {
     }
 });
 
+app.get("/api/comodities", async (req, res) => {
+
+    try {
+        const [respuestaPlata, respuestaCrudo] = await Promise.all([
+            fetch(
+                `https://www.alphavantage.co/query?function=GOLD_SILVER_SPOT&symbol=SILVER&apikey=${process.env.API_KEY}`
+            ),
+
+            fetch(
+                `https://www.alphavantage.co/query?function=BRENT&interval=daily&apikey=${process.env.API_KEY}`
+            )
+        ]);
+
+        console.log("Respuesta de plata:", respuestaPlata.status);
+        console.log("Respuesta de crudo:", respuestaCrudo.status);
+
+        const [datosPlata, datosCrudo] = await Promise.all([
+            respuestaPlata.json(),
+            respuestaCrudo.json()
+        ]);
+
+        console.log("Plata:", datosPlata);
+        console.log("Crudo:", datosCrudo);
+
+        res.json({
+            plata: datosPlata,
+            crudo: datosCrudo
+        });
+
+    } catch (error) {
+        console.error("❌ Error:", error);
+
+        res.status(500).json({
+            error: "Error al obtener commodities"
+        });
+    }
+});
+
+app.get("/api/empresas", async (req, res) => {
+
+    try {
+
+        const empresas = [
+            "AAPL",
+            "MSFT",
+            "NVDA",
+            "AMZN",
+            "GOOGL"
+        ];
+
+        const hoy = new Date().toISOString().split("T")[0];
+
+        const resultados = [];
+
+        for (const symbol of empresas) {
+
+            const respuesta = await fetch(
+                `https://api.marketstack.com/v2/tickers/${symbol}/eod/${hoy}` +
+                `?access_key=${process.env.MARKETSTACK_API_KEY}`
+            );
+
+            if (!respuesta.ok) {
+                console.log(
+                    `Error ${respuesta.status} para ${symbol}`
+                );
+
+                continue;
+            }
+
+            const datos = await respuesta.json();
+
+            resultados.push({
+                symbol,
+                datos
+            });
+        }
+
+        console.log("Empresas:", resultados);
+
+        res.json(resultados);
+
+    } catch (error) {
+
+        console.error(
+            "No se pudieron cargar los datos de las empresas:",
+            error
+        );
+
+        res.status(500).json({
+            error: "Error al obtener empresas"
+        });
+    }
+});
+
+
 app.listen(3000, () => {
     console.log("Servidor funcionando en http://localhost:3000");
 });
+
+

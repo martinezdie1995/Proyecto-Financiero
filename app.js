@@ -103,3 +103,27 @@ async function iniciarIndices() {
 }
 
 iniciarIndices();
+
+console.log("APP.JS SE CARGÓ");
+
+async function cargarDolares() {
+  console.log("ENTRÉ A cargarDolares");
+
+  try {
+    const response = await fetch("https://dolarapi.com/v1/dolares");
+
+    console.log("RESPUESTA:", response);
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    console.log("DATOS:", data);
+  } catch (error) {
+    console.error("ERROR:", error);
+  }
+}
+
+cargarDolares();

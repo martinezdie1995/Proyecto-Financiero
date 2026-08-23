@@ -29,7 +29,7 @@
 
         <nav class="nav" aria-label="Navegación principal">
           <a href="#overview">Resumen</a>
-          <a href="#indices">Índices</a>
+          <a href="#indices-heading">Índices</a>
           <a href="#monedas">Monedas</a>
           <a href="#analisis">Análisis</a>
           <a href="#noticias">Noticias</a>
@@ -46,7 +46,7 @@
       <div class="container hero-shell">
         <div class="panel hero-copy">
           <div class="eyebrow">Mercado hoy</div>
-          <h1 id="main-title">Información financiera para decisiones con contexto.</h1>
+          <h1 id="main-title">Información financiera para <span class="color">decisiones con contexto.</span></h1>
           <p class="lead">
             Sigue el comportamiento de los principales índices, divisas y activos con análisis claro,
             noticias relevantes y herramientas para evaluar tendencias antes de tomar decisiones.
@@ -74,22 +74,46 @@
         </div>
 
         <aside class="panel hero-visual" aria-label="Resumen del mercado">
-          <div class="market-ticker" aria-live="polite">
-            <div>
-              <div class="ticker-label">Índice MSCI</div>
-              <div class="ticker-value">6.420,12</div>
-            </div>
-            <div class="ticker-change positive">+0.88%</div>
-          </div>
 
-          <div class="mini-chart" aria-labelledby="chart-title-hero">
-            <div class="chart-title" id="chart-title-hero">
-              <span>Rendimiento 7D</span>
-              <span class="positive">+3.6%</span>
+
+
+    <div class="panel-acciones">
+
+        <div class="acciones-header">
+            <div>
+                <h2>Mercado de acciones</h2>
+                <p>Evolución de las principales empresas</p>
             </div>
-            <canvas id="heroChart" aria-label="Gráfico de rendimiento de mercado en los últimos 7 días"></canvas>
-          </div>
-        </aside>
+
+            <select id="selectorAccion">
+                <option value="AAPL">Apple</option>
+                <option value="MSFT">Microsoft</option>
+                <option value="NVDA">NVIDIA</option>
+                <option value="AMZN">Amazon</option>
+                <option value="GOOGL">Google</option>
+            </select>
+        </div>
+
+        <div class="acciones-info">
+            <div>
+                <span>Precio actual</span>
+                <strong id="precioActual">$234.00</strong>
+            </div>
+
+            <div>
+                <span>Variación</span>
+                <strong id="variacion">+2.45%</strong>
+            </div>
+        </div>
+
+        <div class="grafico-container">
+            <canvas id="graficoAcciones"></canvas>
+        </div>
+        <p class="leyenda">* Los valores aquí mostrados son meramente demostrativos</p>
+
+    </div>
+
+</aside>
       </div>
     </section>
 
@@ -98,6 +122,35 @@
         <section class="metrics-grid" id="cryptos" aria-label="Principales criptomonedas">
           <!-- Los datos se cargarán aquí dinámicamente con JavaScript -->
         </section>
+
+        <section
+  class="panel section-panel companies-panel"
+  id="empresas"
+  aria-labelledby="companies-heading"
+>
+  <div class="section-header">
+    <h2 id="companies-heading">Empresas Líderes</h2>
+    <span class="section-chip">Mercado · Hoy</span>
+  </div>
+
+  <div class="companies-table-wrapper">
+    <table class="market-table companies-table">
+      <thead>
+        <tr>
+          <th scope="col">Empresa</th>
+          <th scope="col">Cierre</th>
+          <th scope="col">Apertura</th>
+          <th scope="col">Máximo</th>
+          <th scope="col">Mínimo</th>
+        </tr>
+      </thead>
+
+      <tbody id="companiesWidget">
+        <!-- JavaScript agregará las empresas -->
+      </tbody>
+    </table>
+  </div>
+</section>
 
         <div class="content-grid" id="overview">
           <section class="panel section-panel" aria-labelledby="indices-heading">
@@ -122,13 +175,7 @@
           </section>
 
           <aside class="info-stack" aria-label="Lista de seguimiento y noticias rápidas">
-            <section class="panel section-panel" aria-labelledby="watchlist-heading">
-              <div class="section-header">
-                <h2 id="watchlist-heading">Watchlist</h2>
-                <span class="section-chip">Hoy</span>
-              </div>
-              <ul class="watchlist" id="watchlist"></ul>
-            </section>
+        
 
             <section class="panel section-panel" aria-labelledby="news-heading" id="noticias">
               <div class="section-header">
@@ -160,54 +207,49 @@
             </table>
           </section>
 
-          <section class="panel section-panel" id="analisis" aria-labelledby="agenda-heading">
-            <div class="section-header">
-              <h2 id="agenda-heading">Agenda económica</h2>
-              <span class="section-chip">Próximos eventos</span>
-            </div>
+          <section
+  class="panel section-panel dolar-panel"
+  id="analisis"
+  aria-labelledby="dolares-heading"
+>
+  <div class="section-header">
+    <h2 id="dolares-heading">Cotización del Dólar</h2>
 
-            <ul class="calendar-list">
-              <li class="calendar-item">
-                <div class="date-box">14</div>
-                <div>
-                  <strong>Inflación CPI</strong>
-                  <small>EE. UU. · 15:30</small>
-                </div>
-                <span class="pill pill-up">Alta</span>
-              </li>
-              <li class="calendar-item">
-                <div class="date-box">17</div>
-                <div>
-                  <strong>Reunión BCE</strong>
-                  <small>Eurozona · 12:00</small>
-                </div>
-                <span class="pill pill-neutral">Media</span>
-              </li>
-              <li class="calendar-item">
-                <div class="date-box">21</div>
-                <div>
-                  <strong>Ventas minoristas</strong>
-                  <small>Europa · 10:00</small>
-                </div>
-                <span class="pill pill-up">Clave</span>
-              </li>
-            </ul>
-          </section>
+    <span class="section-chip">Hoy</span>
+  </div>
+
+  <div class="tabla-responsive">
+    <table id="tabla-dolares" class="dolar-table">
+      <thead>
+        <tr>
+          <th scope="col">Tipo</th>
+          <th scope="col">Compra(ARS$)</th>
+          <th scope="col">Venta (ARS$)</th>
+        </tr>
+      </thead>
+
+      <tbody id="cuerpo-tabla-dolares"></tbody>
+    </table>
+  </div>
+</section>
         </div>
 
-        <section class="panel section-panel section-surface" aria-labelledby="performance-heading">
+        <section class="panel section-panel section-surface" aria-labelledby="riesgoPais-heading">
           <div class="section-header">
-            <h2 id="performance-heading">Rendimiento comparado</h2>
-            <span class="section-chip">Últimos 12 meses</span>
+            <h2 id="riesgoPais-heading">Riesgo País Argentina</h2>
+            <select id="selectPeriodo">
+              <option value="" disabled selected>Seleccione un período</option>
+              <option value="1M">1M</option>
+              <option value="3M">3M</option>
+              <option value="6M">6M</option>
+              <option value="12M">12M</option>
+            </select>
+            <span class="section-chip">History</span>
           </div>
 
           <div class="chart-panel">
-            <div class="legend" aria-label="Leyenda del gráfico">
-              <span class="legend-item"><span class="dot dot-blue"></span>Índices</span>
-              <span class="legend-item"><span class="dot dot-green"></span>Renta variable</span>
-              <span class="legend-item"><span class="dot dot-violet"></span>Bonos</span>
-            </div>
-            <canvas id="comparisonChart" width="1200" height="320" aria-label="Gráfico comparativo de rendimiento por categorías financieras"></canvas>
+          
+            <canvas id="comparisonChart" width="1500" height="320" aria-label="Gráfico de Riesgo País de los ultimos 12 meses"></canvas>
           </div>
         </section>
       </div>
@@ -216,7 +258,7 @@
     <footer class="footer">
       <div class="container">© 2026 FinanzaVista. Información de mercado para análisis y toma de decisiones informadas.</div>
     </footer>
-
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
