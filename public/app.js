@@ -354,22 +354,17 @@ const grafico = new Chart(canvas, {
     },
 
     options: {
-        responsive: true,
+  responsive: true,
+  maintainAspectRatio: false,
 
-        maintainAspectRatio: false,
-
-        plugins: {
-            legend: {
-                display: false
-            }
-        },
-
-        scales: {
-            y: {
-                beginAtZero: false
-            }
-        }
+  scales: {
+    x: {
+      ticks: {
+        maxTicksLimit: 6
+      }
     }
+  }
+}
 });
 
 const selectorAccion = document.getElementById("selectorAccion");
@@ -544,36 +539,80 @@ async function cargarRiesgoPais() {
 
 function agruparPorPeriodo(data) {
 
-
-  let cantidadDias;
-
   if (selectPeriodo.value === "1M") {
 
-    cantidadDias = 30;
-
-  } else if (selectPeriodo.value === "3M") {
-
-    cantidadDias = 90;
-
-  } else if (selectPeriodo.value === "6M") {
-
-    cantidadDias = 180;
-
-  } else if (selectPeriodo.value === "12M") {
-
-    cantidadDias = 365;
+    return data.slice(-30);
 
   }
 
+  if (selectPeriodo.value === "3M") {
 
-  return data
-    .slice(-cantidadDias)
-    .map(item => ({
-      fecha:item.fecha,
-      valor:item.valor
-    }));
+    return agruparPorSemana(data).slice(-13);
+
+  }
+
+  if (selectPeriodo.value === "6M") {
+
+    return agruparPorSemana(data).slice(-26);
+
+  }
+
+  if (selectPeriodo.value === "12M") {
+
+    return agruparPorMes(data).slice(-12);
+
+  }
+
 }
 
+
+function agruparPorSemana(data) {
+
+  const semanas = {};
+
+  data.forEach(item => {
+
+    const fecha = new Date(item.fecha);
+
+    const dia = fecha.getDay();
+
+    const diferencia = dia === 0 ? -6 : 1 - dia;
+
+    fecha.setDate(fecha.getDate() + diferencia);
+
+    const semana = fecha.toISOString().slice(0, 10);
+
+    semanas[semana] = item.valor;
+
+  });
+
+  return Object.entries(semanas)
+    .map(([fecha, valor]) => ({
+      fecha,
+      valor
+    }));
+
+}
+
+function agruparPorMes(data) {
+
+  const meses = {};
+
+  data.forEach(item => {
+
+    const mes = item.fecha.slice(0, 7);
+
+    meses[mes] = item.valor;
+
+  });
+
+  return Object.entries(meses)
+    .map(([fecha, valor]) => ({
+      fecha,
+      valor
+    }));
+
+}
 
 function renderizarGraficoRiesgoPais(data) {
 
@@ -582,14 +621,11 @@ function renderizarGraficoRiesgoPais(data) {
   const datosPeriodo = agruparPorPeriodo(data);
 
   const titulos = datosPeriodo.map(item => item.fecha);
-
   const valores = datosPeriodo.map(item => item.valor);
-
 
   if (graficoRiesgoPais) {
     graficoRiesgoPais.destroy();
   }
-
 
   graficoRiesgoPais = new Chart(grafico, {
 
@@ -604,18 +640,56 @@ function renderizarGraficoRiesgoPais(data) {
         data: valores
       }]
 
+    },
+options: {
+  responsive: true,
+  maintainAspectRatio: false,
+
+  scales: {
+    y: {
+      beginAtZero: false,
+      grace: '5%', // Agrega un margen para que la línea no toque los bordes arriba/abajo
+      ticks: {
+        maxTicksLimit: 5 // Cambia 'count' por 'maxTicksLimit'
+      }
+    },
+
+    x: {
+      ticks: {
+        maxTicksLimit: 6
+      }
     }
-
-  });
-
-}
-
-
+  }
+}})}
 selectPeriodo.addEventListener("change", () => {
 
   cargarRiesgoPais();
-
 });
 
 
 cargarRiesgoPais();
+
+
+const btnContacto = document.getElementById("btnContacto");
+const modalContacto = document.getElementById("modalContacto");
+const cerrarContacto = document.getElementById("cerrarContacto");
+
+btnContacto.addEventListener("click", () => {
+  modalContacto.classList.add("activo");
+  modalContacto.setAttribute("aria-hidden", "false");
+});
+
+cerrarContacto.addEventListener("click", () => {
+  cerrarModal();
+});
+
+modalContacto.addEventListener("click", (e) => {
+  if (e.target === modalContacto) {
+    cerrarModal();
+  }
+});
+
+function cerrarModal() {
+  modalContacto.classList.remove("activo");
+  modalContacto.setAttribute("aria-hidden", "true");
+}
