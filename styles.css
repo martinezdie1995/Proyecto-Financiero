@@ -1,0 +1,2280 @@
+/* ==========================================================================
+   1. VARIABLES DE ESTILO Y TEMAS
+   ========================================================================== */
+
+:root {
+
+    /* ================= FONDO GENERAL ================= */
+
+    --bg-app: #f3f5fb;
+    --bg-card: #ffffff;
+    --bg-card-hover: #fafbff;
+
+    /* ================= SIDEBAR ================= */
+
+    --bg-sidebar: #15162b;
+    --bg-sidebar-hover: #222343;
+    --sidebar-text: #f8fafc;
+    --sidebar-muted: #a7adc4;
+    --sidebar-border: rgba(255, 255, 255, 0.08);
+
+    /* ================= TEXTOS ================= */
+
+    --text-primary: #172033;
+    --text-secondary: #5d6880;
+    --text-muted: #8993a8;
+
+    /* ================= BORDES ================= */
+
+    --border-color: #e2e6ef;
+    --border-light: #edf0f5;
+
+    /* ================= COLOR PRINCIPAL ================= */
+
+    --primary: #635bff;
+    --primary-hover: #5148e8;
+    --primary-light: #eeedff;
+    --primary-soft: #f5f4ff;
+
+    --gradient-primary:
+        linear-gradient(
+            135deg,
+            #635bff 0%,
+            #8b5cf6 100%
+        );
+
+    --gradient-sidebar:
+        linear-gradient(
+            180deg,
+            #17182f 0%,
+            #101122 100%
+        );
+
+    /* ================= ETIQUETAS ================= */
+
+    --tag-trabajo: #f97316;
+    --tag-estudio: #0284c7;
+    --tag-personal: #db2777;
+    --tag-salud: #059669;
+
+    /* ================= PRIORIDADES ================= */
+
+    --prio-urgente: #dc2626;
+    --prio-alta: #d97706;
+    --prio-media: #7c3aed;
+    --prio-baja: #0f766e;
+
+    /* ================= ESTADOS ================= */
+
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+
+    /* ================= SOMBRAS ================= */
+
+    --shadow-xs:
+        0 1px 2px rgba(15, 23, 42, 0.04);
+
+    --shadow-sm:
+        0 4px 12px rgba(15, 23, 42, 0.06);
+
+    --shadow-md:
+        0 12px 30px rgba(15, 23, 42, 0.08);
+
+    --shadow-lg:
+        0 20px 45px rgba(15, 23, 42, 0.12);
+
+    --shadow-primary:
+        0 10px 25px rgba(99, 91, 255, 0.25);
+
+    /* ================= RADIOS ================= */
+
+    --radius-xs: 6px;
+    --radius-sm: 9px;
+    --radius-md: 13px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+
+    /* ================= TRANSICIONES ================= */
+
+    --transition:
+        all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* ==========================================================================
+   MODO OSCURO
+   ========================================================================== */
+
+body.dark-mode {
+
+    --bg-app: #0b1020;
+    --bg-card: #151c2e;
+    --bg-card-hover: #1a2338;
+
+    --bg-sidebar: #090d1a;
+    --bg-sidebar-hover: #1c2540;
+
+    --sidebar-text: #ffffff;
+    --sidebar-muted: #aeb8cf;
+    --sidebar-border: rgba(255, 255, 255, 0.08);
+
+    /* Textos más blancos para mejorar contraste */
+
+    --text-primary: #ffffff;
+    --text-secondary: #e2e8f0;
+    --text-muted: #aab4c7;
+
+    --border-color: #2b354b;
+    --border-light: #202a3e;
+
+    --primary: #8178ff;
+    --primary-hover: #958dff;
+    --primary-light: rgba(129, 120, 255, 0.15);
+    --primary-soft: rgba(129, 120, 255, 0.08);
+
+    --gradient-primary:
+        linear-gradient(
+            135deg,
+            #6d63ff 0%,
+            #9b6dff 100%
+        );
+
+    --gradient-sidebar:
+        linear-gradient(
+            180deg,
+            #080b16 0%,
+            #11182a 100%
+        );
+
+    /* Los colores de etiquetas se mantienen vivos */
+
+    --tag-trabajo: #fb923c;
+    --tag-estudio: #38bdf8;
+    --tag-personal: #f472b6;
+    --tag-salud: #34d399;
+
+    --prio-urgente: #fb7185;
+    --prio-alta: #fbbf24;
+    --prio-media: #a78bfa;
+    --prio-baja: #2dd4bf;
+
+    --shadow-xs:
+        0 1px 2px rgba(0, 0, 0, 0.2);
+
+    --shadow-sm:
+        0 5px 15px rgba(0, 0, 0, 0.25);
+
+    --shadow-md:
+        0 12px 30px rgba(0, 0, 0, 0.3);
+
+    --shadow-lg:
+        0 20px 45px rgba(0, 0, 0, 0.4);
+}
+
+
+/* ==========================================================================
+   2. RESET
+   ========================================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    font-family:
+        'Inter',
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 80% 0%,
+            rgba(99, 91, 255, 0.06),
+            transparent 30%
+        ),
+        var(--bg-app);
+
+    color: var(--text-primary);
+
+    line-height: 1.5;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+
+/* ==========================================================================
+   3. ACCESIBILIDAD
+   ========================================================================== */
+
+.sr-only {
+
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip: rect(0, 0, 0, 0);
+
+    white-space: nowrap;
+
+    border: 0;
+}
+
+
+:focus-visible {
+
+    outline:
+        3px solid
+        rgba(99, 91, 255, 0.45);
+
+    outline-offset: 3px;
+
+    border-radius: 6px;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* ==========================================================================
+   4. ESTRUCTURA PRINCIPAL
+   ========================================================================== */
+
+#Contenedor-Padre {
+
+    display: flex;
+
+    width: 100%;
+
+    min-height: 100vh;
+
+    max-width: 1500px;
+
+    margin: 0 auto;
+}
+
+
+/* ==========================================================================
+   5. SIDEBAR
+   ========================================================================== */
+
+.Barra-Izq {
+
+    width: 285px;
+
+    flex-shrink: 0;
+
+    padding: 2rem 1.25rem;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 1.5rem;
+
+    background:
+        var(--gradient-sidebar);
+
+    color: var(--sidebar-text);
+
+    border-right:
+        1px solid
+        var(--sidebar-border);
+
+    box-shadow:
+        10px 0 35px rgba(15, 23, 42, 0.08);
+}
+
+
+/* Logo */
+
+.Barra-Izq h1 {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.7rem;
+
+    padding:
+        0.25rem
+        0.5rem;
+
+    font-size: 1.25rem;
+
+    font-weight: 800;
+
+    letter-spacing: -0.02em;
+
+    color: #ffffff;
+}
+
+
+.Barra-Izq h1 svg {
+
+    width: 25px;
+    height: 25px;
+
+    color: #8b82ff;
+}
+
+
+/* Separadores */
+
+.Barra-Izq hr {
+
+    width: 100%;
+
+    height: 1px;
+
+    border: none;
+
+    background:
+        var(--sidebar-border);
+}
+
+
+/* Listas */
+
+.Estado-Tareas,
+.Etiquetas {
+
+    list-style: none;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 0.35rem;
+}
+
+
+/* Elementos */
+
+.Estado-Tareas li,
+.Etiquetas li {
+
+    min-height: 46px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding:
+        0.6rem
+        0.8rem;
+
+    border-radius: var(--radius-md);
+
+    color: var(--sidebar-muted);
+
+    font-size: 0.9rem;
+
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+
+.Estado-Tareas li:hover,
+.Etiquetas li:hover {
+
+    background:
+        var(--bg-sidebar-hover);
+
+    color: #ffffff;
+
+    transform:
+        translateX(3px);
+}
+
+
+/* Elemento interno */
+
+.item-menu {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.7rem;
+}
+
+
+.item-menu svg {
+
+    width: 18px;
+    height: 18px;
+
+    opacity: 0.8;
+}
+
+
+/* Contadores */
+
+.contador-menu {
+
+    min-width: 28px;
+
+    padding:
+        0.15rem
+        0.45rem;
+
+    text-align: center;
+
+    border-radius: 20px;
+
+    background:
+        rgba(255, 255, 255, 0.08);
+
+    color: #dce1ef;
+
+    font-size: 0.72rem;
+
+    font-weight: 700;
+}
+
+
+/* Etiquetas */
+
+#titulo-etiquetas {
+
+    margin-bottom: 0.55rem;
+
+    padding-left: 0.5rem;
+
+    color: #7f89a5;
+
+    font-size: 0.72rem;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.1em;
+}
+
+
+.circulo {
+
+    width: 10px;
+    height: 10px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 3px rgba(255, 255, 255, 0.05);
+}
+
+
+.circulo-trabajo {
+    background: var(--tag-trabajo);
+}
+
+.circulo-estudio {
+    background: var(--tag-estudio);
+}
+
+.circulo-personal {
+    background: var(--tag-personal);
+}
+
+.circulo-salud {
+    background: var(--tag-salud);
+}
+
+
+/* ==========================================================================
+   6. PROGRESO
+   ========================================================================== */
+
+#Barra-Progreso {
+
+    margin-top: auto;
+
+    padding: 1.15rem;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.08);
+
+    border-radius: var(--radius-lg);
+
+    background:
+        rgba(255, 255, 255, 0.055);
+
+    backdrop-filter: blur(10px);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+
+.Progreso-Header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 0.75rem;
+
+    font-size: 0.8rem;
+
+    font-weight: 700;
+}
+
+
+.Titulo-Progreso {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.5rem;
+
+    color: #d7dcef;
+}
+
+
+.Titulo-Progreso svg {
+
+    color: #8b82ff;
+}
+
+
+#Porcentaje-Progreso {
+
+    color: #a69fff;
+
+    font-weight: 800;
+}
+
+
+#Barra-Entera {
+
+    width: 100%;
+
+    height: 8px;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    background:
+        rgba(255, 255, 255, 0.09);
+}
+
+
+#Barra-Completada {
+
+    width: 0%;
+
+    height: 100%;
+
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            90deg,
+            #635bff,
+            #a78bfa
+        );
+
+    box-shadow:
+        0 0 12px rgba(129, 120, 255, 0.45);
+
+    transition:
+        width 0.4s ease;
+}
+
+
+#Contador-Tareas-Completadas {
+
+    margin-top: 0.65rem;
+
+    color: #9da7bd;
+
+    font-size: 0.72rem;
+
+    text-align: right;
+}
+
+
+/* ==========================================================================
+   7. CONTENIDO PRINCIPAL
+   ========================================================================== */
+
+.Barra-Der {
+
+    flex: 1;
+
+    min-width: 0;
+
+    padding:
+        2.5rem
+        3rem;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 1.5rem;
+
+    overflow-y: auto;
+}
+
+
+/* ==========================================================================
+   8. ENCABEZADO
+   ========================================================================== */
+
+#Encabezado {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 1.25rem;
+
+    flex-wrap: wrap;
+}
+
+
+.Titulo-Encabezado h2 {
+
+    font-size: 1.85rem;
+
+    font-weight: 850;
+
+    letter-spacing: -0.04em;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--text-primary),
+            var(--primary)
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+}
+
+
+.Titulo-Encabezado p {
+
+    margin-top: 0.2rem;
+
+    color: var(--text-secondary);
+
+    font-size: 0.9rem;
+}
+
+
+/* ==========================================================================
+   9. BUSCADOR
+   ========================================================================== */
+
+#Buscador-Tareas {
+
+    flex: 1;
+
+    min-width: 220px;
+
+    max-width: 370px;
+
+    min-height: 46px;
+
+    padding:
+        0.7rem
+        1rem;
+
+    border:
+        1px solid
+        var(--border-color);
+
+    border-radius: var(--radius-lg);
+
+    background:
+        var(--bg-card);
+
+    color:
+        var(--text-primary);
+
+    font-size: 0.9rem;
+
+    box-shadow:
+        var(--shadow-xs);
+
+    outline: none;
+
+    transition: var(--transition);
+}
+
+
+#Buscador-Tareas::placeholder {
+
+    color: var(--text-muted);
+}
+
+
+#Buscador-Tareas:hover {
+
+    border-color:
+        rgba(99, 91, 255, 0.35);
+}
+
+
+#Buscador-Tareas:focus {
+
+    border-color:
+        var(--primary);
+
+    box-shadow:
+        0 0 0 4px
+        rgba(99, 91, 255, 0.1);
+}
+
+
+/* ==========================================================================
+   10. MODO CLARO / OSCURO
+   ========================================================================== */
+
+.Botones-Encabezado {
+
+    display: flex;
+
+    gap: 0.25rem;
+
+    padding: 0.25rem;
+
+    border:
+        1px solid
+        var(--border-color);
+
+    border-radius: var(--radius-lg);
+
+    background:
+        var(--bg-card);
+
+    box-shadow:
+        var(--shadow-xs);
+}
+
+
+.Botones-Encabezado button {
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    color: var(--text-secondary);
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+
+.Botones-Encabezado button:hover {
+
+    color: var(--primary);
+
+    background:
+        var(--primary-light);
+
+    transform:
+        translateY(-1px);
+}
+
+
+/* ==========================================================================
+   11. FORMULARIO
+   ========================================================================== */
+
+#Barra-agregar-Tareas {
+
+    padding: 1.35rem;
+
+    border:
+        1px solid
+        var(--border-color);
+
+    border-radius: var(--radius-xl);
+
+    background:
+        var(--bg-card);
+
+    box-shadow:
+        var(--shadow-md);
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 1rem;
+
+    transition: var(--transition);
+}
+
+
+#Barra-agregar-Tareas:hover {
+
+    box-shadow:
+        var(--shadow-lg);
+}
+
+
+#Input-Tarea {
+
+    width: 100%;
+
+    padding:
+        0.5rem
+        0.2rem;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    color:
+        var(--text-primary);
+
+    font-size: 1.05rem;
+
+    font-weight: 500;
+}
+
+
+#Input-Tarea::placeholder {
+
+    color:
+        var(--text-muted);
+}
+
+
+#Agregar-Tarea-Der {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.65rem;
+
+    flex-wrap: wrap;
+}
+
+
+/* ==========================================================================
+   12. SELECTORES
+   ========================================================================== */
+
+select,
+.selector-fecha {
+
+    min-height: 44px;
+
+    padding:
+        0.5rem
+        0.8rem;
+
+    border:
+        1px solid
+        var(--border-color);
+
+    border-radius:
+        var(--radius-md);
+
+    background:
+        var(--bg-app);
+
+    color:
+        var(--text-primary);
+
+    font-size: 0.82rem;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    outline: none;
+
+    transition: var(--transition);
+}
+
+
+select:hover,
+.selector-fecha:hover {
+
+    border-color:
+        var(--primary);
+
+    background:
+        var(--primary-soft);
+}
+
+
+select:focus {
+
+    border-color:
+        var(--primary);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(99, 91, 255, 0.1);
+}
+
+select option {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+}
+
+/* ==========================================================================
+   13. FECHA
+   ========================================================================== */
+
+.selector-fecha {
+
+    position: relative;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 0.5rem;
+}
+
+
+.fecha-btn {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-width: 36px;
+    min-height: 36px;
+
+    border: none;
+
+    border-radius: var(--radius-sm);
+
+    background: transparent;
+
+    color:
+        var(--primary);
+
+    cursor: pointer;
+}
+
+
+.fecha-formulario,
+.fecha {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+
+    cursor: pointer;
+
+    z-index: 5;
+    pointer-events: none;
+}
+
+
+#Fecha-Formulario-Texto {
+
+    color:
+        var(--text-secondary);
+
+    font-size: 0.8rem;
+
+    font-weight: 500;
+}
+
+
+/* ==========================================================================
+   14. BOTONES AGREGAR / CANCELAR
+   ========================================================================== */
+
+#Agregar-Tarea-Btn,
+#Cancelar-Edicion-Btn {
+
+    min-height: 44px;
+
+    padding:
+        0.55rem
+        1.2rem;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 0.45rem;
+
+    border: none;
+
+    border-radius: var(--radius-md);
+
+    font-size: 0.85rem;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+
+#Agregar-Tarea-Btn {
+
+    margin-left: auto;
+
+    background:
+        var(--gradient-primary);
+
+    color: #ffffff;
+
+    box-shadow:
+        var(--shadow-primary);
+}
+
+
+#Agregar-Tarea-Btn:hover {
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 14px 30px
+        rgba(99, 91, 255, 0.3);
+}
+
+
+#Agregar-Tarea-Btn:active {
+
+    transform:
+        translateY(0);
+}
+
+
+#Cancelar-Edicion-Btn {
+
+    background:
+        var(--border-color);
+
+    color:
+        var(--text-primary);
+}
+
+
+#Cancelar-Edicion-Btn:hover {
+
+    background:
+        var(--text-muted);
+
+    color:
+        #ffffff;
+}
+
+
+/* ==========================================================================
+   15. FILTROS
+   ========================================================================== */
+
+#Filtros {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 1rem;
+
+    flex-wrap: wrap;
+
+    /* Más separación visual */
+
+    margin-top: 0.75rem;
+
+    margin-bottom: 0.75rem;
+}
+
+
+/* Filtros izquierda */
+
+#Filtros-Izq {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.25rem;
+
+    padding: 0.3rem;
+
+    border:
+        1px solid
+        var(--border-color);
+
+    border-radius:
+        var(--radius-lg);
+
+    background:
+        var(--bg-card);
+
+    box-shadow:
+        var(--shadow-sm);
+}
+
+
+#Filtros-Izq button {
+
+    min-height: 40px;
+
+    padding:
+        0.45rem
+        0.9rem;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 0.4rem;
+
+    border: none;
+
+    border-radius:
+        var(--radius-sm);
+
+    background: transparent;
+
+    color:
+        var(--text-secondary);
+
+    font-size: 0.82rem;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+
+#Filtros-Izq button:hover {
+
+    color:
+        var(--primary);
+
+    background:
+        var(--primary-light);
+}
+
+
+#Filtros-Izq button.activo {
+
+    color: #ffffff;
+
+    background:
+        var(--gradient-primary);
+
+    box-shadow:
+        0 4px 10px
+        rgba(99, 91, 255, 0.2);
+}
+
+
+/* Ordenamiento */
+
+#Filtros-Der {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.75rem;
+}
+
+
+#Ordenamiento-Tareas {
+
+    min-width: 170px;
+
+    box-shadow:
+        var(--shadow-xs);
+}
+
+
+/* ==========================================================================
+   16. LISTA DE TAREAS
+   ========================================================================== */
+
+#Contenedor-Tareas {
+
+    margin-top: 0.25rem;
+}
+
+
+#Lista-Tareas {
+
+    list-style: none;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 0.85rem;
+}
+
+
+.Tarea-Item {
+
+    animation:
+        fadeInSlide
+        0.3s
+        cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+/* ==========================================================================
+   17. TARJETA
+   ========================================================================== */
+
+.Tarea {
+
+    position: relative;
+
+    min-width: 0;
+
+    padding:
+        1rem
+        1.2rem;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 1rem;
+
+    border:
+        1px solid
+        var(--border-color);
+
+    border-radius:
+        var(--radius-lg);
+
+    background:
+        var(--bg-card);
+
+    box-shadow:
+        var(--shadow-xs);
+
+    transition: var(--transition);
+}
+
+
+.Tarea::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    top: 15%;
+
+    width: 3px;
+
+    height: 70%;
+
+    border-radius: 10px;
+
+    background:
+        var(--primary);
+
+    opacity: 0;
+
+    transition: var(--transition);
+}
+
+
+.Tarea:hover {
+
+    transform:
+        translateY(-2px);
+
+    border-color:
+        rgba(99, 91, 255, 0.2);
+
+    box-shadow:
+        var(--shadow-md);
+}
+
+
+.Tarea:hover::before {
+
+    opacity: 1;
+}
+
+
+/* ==========================================================================
+   18. LADO IZQUIERDO DE TAREA
+   ========================================================================== */
+
+.TareaIzquierda {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.85rem;
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+/* ==========================================================================
+   19. CHECKBOX
+   ========================================================================== */
+
+.checkbox {
+
+    appearance: none;
+
+    width: 23px;
+    height: 23px;
+
+    min-width: 23px;
+
+    position: relative;
+
+    border:
+        2px solid
+        var(--text-muted);
+
+    border-radius:
+        7px;
+
+    background:
+        transparent;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+
+.checkbox:hover {
+
+    border-color:
+        var(--primary);
+
+    transform:
+        scale(1.05);
+}
+
+
+.checkbox:checked {
+
+    border-color:
+        var(--primary);
+
+    background:
+        var(--gradient-primary);
+
+    box-shadow:
+        0 3px 8px
+        rgba(99, 91, 255, 0.25);
+}
+
+
+.checkbox:checked::after {
+
+    content: "✓";
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform:
+        translate(-50%, -55%);
+
+    color: #ffffff;
+
+    font-size: 14px;
+
+    font-weight: 900;
+}
+
+
+/* ==========================================================================
+   20. TEXTO
+   ========================================================================== */
+
+.texto-tarea {
+
+    min-width: 0;
+
+    color:
+        var(--text-primary);
+
+    font-size: 0.94rem;
+
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+
+    transition: var(--transition);
+}
+
+
+.TareaCompletada {
+
+    opacity: 0.62;
+}
+
+
+.TareaCompletada .texto-tarea {
+
+    color:
+        var(--text-muted);
+
+    text-decoration:
+        line-through;
+
+    text-decoration-thickness: 1.5px;
+}
+
+
+/* ==========================================================================
+   21. TIPO DE TAREA
+   ========================================================================== */
+
+.tipo-tarea {
+
+    padding:
+        0.3rem
+        0.7rem;
+
+    border-radius:
+        20px;
+
+    font-size: 0.7rem;
+
+    font-weight: 800;
+
+    white-space: nowrap;
+
+    letter-spacing: 0.01em;
+}
+
+
+.TipoTareaTrabajo {
+
+    background:
+        rgba(249, 115, 22, 0.12);
+
+    color:
+        var(--tag-trabajo);
+}
+
+
+.TipoTareaSalud {
+
+    background:
+        rgba(16, 185, 129, 0.12);
+
+    color:
+        var(--tag-salud);
+}
+
+
+.TipoTareaPersonal {
+
+    background:
+        rgba(236, 72, 153, 0.12);
+
+    color:
+        var(--tag-personal);
+}
+
+
+.TipoTareaEstudio {
+
+    background:
+        rgba(2, 132, 199, 0.12);
+
+    color:
+        var(--tag-estudio);
+}
+
+
+/* ==========================================================================
+   22. LADO DERECHO
+   ========================================================================== */
+
+.TareaDerecha {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.55rem;
+
+    flex-shrink: 0;
+}
+
+
+.contenedor-fecha {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.35rem;
+
+    color:
+        var(--text-muted);
+
+    font-size: 0.77rem;
+
+    font-weight: 500;
+}
+
+
+.contenedor-fecha svg {
+
+    width: 16px;
+    height: 16px;
+
+    color:
+        var(--primary);
+}
+
+
+/* ==========================================================================
+   23. PRIORIDAD
+   ========================================================================== */
+
+.prioridad {
+
+    padding:
+        0.3rem
+        0.65rem;
+
+    border-radius:
+        7px;
+
+    font-size: 0.7rem;
+
+    font-weight: 800;
+
+    white-space: nowrap;
+}
+
+
+.PrioridadUrgente {
+
+    background:
+        rgba(239, 68, 68, 0.12);
+
+    color:
+        var(--prio-urgente);
+}
+
+
+.PrioridadAlta {
+
+    background:
+        rgba(245, 158, 11, 0.13);
+
+    color:
+        var(--prio-alta);
+}
+
+
+.PrioridadMedia {
+
+    background:
+        rgba(139, 92, 246, 0.13);
+
+    color:
+        var(--prio-media);
+}
+
+
+.PrioridadBaja {
+
+    background:
+        rgba(20, 184, 166, 0.13);
+
+    color:
+        var(--prio-baja);
+}
+
+
+/* ==========================================================================
+   24. BOTONES DE ACCIONES
+   ========================================================================== */
+
+.favorito-btn,
+.editar-btn,
+.borrar-btn
+ {
+
+    width: 38px;
+    height: 38px;
+
+    min-width: 38px;
+    min-height: 38px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: none;
+
+    border-radius:
+        var(--radius-sm);
+
+    background:
+        transparent;
+
+    color:
+        var(--text-muted);
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+
+.favorito-btn:hover {
+
+    color:
+        #ec4899;
+
+    background:
+        rgba(236, 72, 153, 0.1);
+}
+
+
+.favorito-btn.activo {
+
+    color:
+        #ec4899;
+
+    background:
+        rgba(236, 72, 153, 0.1);
+
+    animation:
+        heartBeat
+        0.3s
+        ease;
+}
+
+
+.editar-btn:hover {
+
+    color:
+        var(--primary);
+
+    background:
+        var(--primary-light);
+}
+
+
+.borrar-btn:hover {
+
+    color:
+        var(--danger);
+
+    background:
+        rgba(239, 68, 68, 0.1);
+}
+
+
+/* ==========================================================================
+   25. FOOTER
+   ========================================================================== */
+
+#Contador-tareas {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    margin-top: auto;
+
+    padding-top: 0.75rem;
+}
+
+
+#borrarCompletadas {
+
+    min-height: 44px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.5rem;
+
+    padding:
+        0.5rem
+        1rem;
+
+    border:
+        1px solid
+        var(--border-color);
+
+    border-radius:
+        var(--radius-md);
+
+    background:
+        var(--bg-card);
+
+    color:
+        var(--text-secondary);
+
+    font-size: 0.82rem;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+
+#borrarCompletadas:hover {
+
+    color:
+        var(--danger);
+
+    border-color:
+        rgba(239, 68, 68, 0.3);
+
+    background:
+        rgba(239, 68, 68, 0.06);
+
+    transform:
+        translateY(-1px);
+}
+
+
+/* ==========================================================================
+   26. ANIMACIONES
+   ========================================================================== */
+
+@keyframes fadeInSlide {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(8px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+@keyframes heartBeat {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.22);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+/* ==========================================================================
+   27. TABLETS / LAPTOPS
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+
+    .Barra-Der {
+
+        padding:
+            2rem;
+    }
+
+    #Buscador-Tareas {
+
+        max-width: 300px;
+    }
+}
+
+
+/* ==========================================================================
+   28. TABLETS
+   ========================================================================== */
+
+@media (max-width: 768px) {
+
+    #Contenedor-Padre {
+
+        flex-direction: column-reverse;
+    }
+
+
+    /* Sidebar */
+
+    .Barra-Izq {
+
+        width: 100%;
+
+        padding:
+            1.25rem;
+
+        border-right: none;
+
+        border-bottom:
+            1px solid
+            var(--sidebar-border);
+    }
+
+
+    .Barra-Izq h1 {
+
+        justify-content: center;
+    }
+
+
+    .Estado-Tareas,
+    .Etiquetas {
+
+        flex-direction: row;
+
+        flex-wrap: wrap;
+    }
+
+
+    .Estado-Tareas li,
+    .Etiquetas li {
+
+        flex:
+            1 1
+            calc(50% - 0.5rem);
+    }
+
+
+    #Barra-Progreso {
+
+        margin-top: 0;
+    }
+
+
+    /* Contenido */
+
+    .Barra-Der {
+
+        padding:
+            1.5rem;
+
+        gap: 1.25rem;
+    }
+
+
+    #Encabezado {
+
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+
+    .Titulo-Encabezado {
+
+        text-align: center;
+    }
+
+
+    #Buscador-Tareas {
+
+        width: 100%;
+
+        max-width: none;
+    }
+
+
+    .Botones-Encabezado {
+
+        align-self: flex-end;
+    }
+
+
+    /* Formulario */
+
+    #Agregar-Tarea-Der {
+
+        display: grid;
+
+        grid-template-columns:
+            1fr 1fr;
+    }
+
+
+    #Agregar-Tarea-Der select,
+    .selector-fecha {
+
+        width: 100%;
+    }
+
+
+    #Agregar-Tarea-Btn,
+    #Cancelar-Edicion-Btn {
+
+        width: 100%;
+
+        grid-column:
+            span 2;
+    }
+
+
+    #Agregar-Tarea-Btn {
+
+        margin-left: 0;
+    }
+
+
+    /* Filtros */
+
+    #Filtros {
+
+        margin-top: 1rem;
+
+        margin-bottom: 1rem;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 0.75rem;
+    }
+
+
+    #Filtros-Izq {
+
+        width: 100%;
+    }
+
+
+    #Filtros-Izq button {
+
+        flex: 1;
+    }
+
+
+    #Filtros-Der {
+
+        width: 100%;
+    }
+
+
+    #Ordenamiento-Tareas {
+
+        width: 100%;
+    }
+}
+
+
+/* ==========================================================================
+   29. MÓVILES
+   ========================================================================== */
+
+@media (max-width: 600px) {
+
+    .Barra-Der {
+
+        padding:
+            1rem;
+    }
+
+
+    .Estado-Tareas li,
+    .Etiquetas li {
+
+        flex:
+            1 1
+            100%;
+    }
+
+
+    /* Formulario */
+
+    #Agregar-Tarea-Der {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    #Agregar-Tarea-Btn,
+    #Cancelar-Edicion-Btn {
+
+        grid-column:
+            span 1;
+    }
+
+
+    /* Filtros */
+
+    #Filtros {
+
+        margin-top: 1.25rem;
+
+        margin-bottom: 1.25rem;
+    }
+
+
+    #Filtros-Izq {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(3, 1fr);
+    }
+
+
+    #Filtros-Izq button {
+
+        width: 100%;
+
+        padding:
+            0.45rem
+            0.3rem;
+
+        font-size: 0.72rem;
+    }
+
+
+    /* Tarea */
+
+    .Tarea {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 0.75rem;
+
+        padding:
+            1rem;
+    }
+
+
+    .TareaIzquierda {
+
+        width: 100%;
+
+        display: flex;
+
+        align-items: flex-start;
+
+        flex-wrap: wrap;
+
+        gap: 0.6rem;
+    }
+
+
+    .texto-tarea {
+
+        flex:
+            1 1
+            60%;
+
+        min-width: 140px;
+    }
+
+
+    .tipo-tarea {
+
+        margin-left: auto;
+
+        flex-shrink: 0;
+    }
+
+
+    .TareaDerecha {
+
+        width: 100%;
+
+        padding-top: 0.7rem;
+
+        border-top:
+            1px solid
+            var(--border-color);
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        flex-wrap: wrap;
+
+        gap: 0.4rem;
+    }
+
+
+    .acciones-tarea {
+
+        margin-left: auto;
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 0.2rem;
+    }
+}
+
+
+/* ==========================================================================
+   30. MÓVILES MUY PEQUEÑOS
+   ========================================================================== */
+
+@media (max-width: 400px) {
+
+    .Titulo-Encabezado h2 {
+
+        font-size: 1.45rem;
+    }
+
+
+    .Titulo-Encabezado p {
+
+        font-size: 0.82rem;
+    }
+
+
+    #Filtros-Izq {
+
+        grid-template-columns:
+            1fr;
+    }
+
+
+    #Filtros-Izq button {
+
+        min-height: 42px;
+    }
+
+
+    .TareaDerecha {
+
+        align-items: flex-start;
+    }
+
+
+    .contenedor-fecha {
+
+        flex:
+            1 1
+            100%;
+    }
+
+
+    .prioridad {
+
+        margin-right: auto;
+    }
+}
