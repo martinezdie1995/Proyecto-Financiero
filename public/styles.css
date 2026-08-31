@@ -173,6 +173,34 @@ button {
   box-shadow: 0 16px 28px rgba(94, 234, 212, 0.25);
 }
 
+/* Botón de refresh global */
+.btn-refresh {
+  min-width: 110px;
+  padding: 0.6rem 0.95rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-color: var(--line);
+  color: var(--muted);
+  background: rgba(148, 163, 184, 0.04);
+}
+
+.btn-refresh:hover,
+.btn-refresh:focus-visible {
+  color: var(--text);
+  border-color: rgba(94, 234, 212, 0.48);
+}
+
+/* Indicador visual: chip "Actualizado" con datos frescos de caché */
+.cache-fresh {
+  color: var(--primary);
+  font-weight: 800;
+}
+
+/* Estado "cargando" del botón de refresh */
+.btn-refresh[aria-busy="true"] .refresh-text {
+  opacity: 0.6;
+}
+
 .hero {
   padding: 2.5rem 0 1.25rem;
 }
@@ -319,7 +347,7 @@ h1 {
   gap: 1rem;
   color: var(--muted);
   font-size: 0.75rem;
-  
+
   text-transform: uppercase;
   letter-spacing: 0.08em;
   margin-bottom: 0.7rem;
@@ -679,7 +707,16 @@ main {
 .pill-neutral { background: rgba(148, 163, 184, 0.08); color: var(--muted); }
 
 .chart-panel {
+  position: relative;
   padding: 1rem;
+  height: 300px;
+}
+
+.chart-panel canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
 }
 
 .legend {
@@ -757,9 +794,12 @@ main {
 
   .hero-copy,
   .section-panel,
-  .hero-visual,
-  .chart-panel {
+  .hero-visual {
     padding: 1rem;
+  }
+
+  .chart-panel {
+    height: 240px;
   }
 
   .market-table {
@@ -959,14 +999,17 @@ main {
 }
 
 .color {
-  color:rgb(101, 233, 101);
-
-
+  color: var(--success);
 }
 
 @media (max-width: 600px) {
   .grafico-container {
     height: 230px;
+  }
+
+  .chart-panel {
+    height: 220px;
+    padding: 0.75rem;
   }
 }
 
@@ -1366,7 +1409,7 @@ main {
 .chart-controls label {
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--text-muted);
+  color: var(--muted);
   white-space: nowrap;
 }
 
@@ -1377,11 +1420,11 @@ main {
   min-width: 115px;
   padding: 0.65rem 2.3rem 0.65rem 0.85rem;
 
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--line);
   border-radius: 10px;
 
-  background-color: var(--bg-card);
-  color: var(--text-primary);
+  background-color: rgba(15, 23, 42, 0.9);
+  color: var(--text);
 
   font-family: inherit;
   font-size: 0.82rem;
@@ -1414,9 +1457,9 @@ main {
 /* Hover */
 
 #selectPeriodo:hover {
-  border-color: var(--accent-color);
+  border-color: var(--primary);
 
-  background-color: var(--bg-hover);
+  background-color: rgba(30, 41, 59, 0.9);
 
   transform: translateY(-1px);
 }
@@ -1969,5 +2012,61 @@ main {
     width: 150px;
   height: 50px;
   overflow: hidden;
+  order: 2
+  }
+  .nav{
+    order:3
+  }
+  .topbar-inner{
+    order: 1;
+    justify-content: center;
+  }
+
+}
+
+/* =========================================================
+   ESTADOS DE CARGA
+   ========================================================= */
+
+.empty-state {
+  color: var(--muted);
+  text-align: center;
+  padding: 1rem;
+  animation: pulso 1.6s ease-in-out infinite;
+}
+
+@keyframes pulso {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* =========================================================
+   RESPONSIVE TABLA DE EMPRESAS
+   ========================================================= */
+
+.companies-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.companies-table {
+  min-width: 640px;
+}
+
+/* =========================================================
+   MOVIMIENTO REDUCIDO (accesibilidad)
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

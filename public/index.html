@@ -27,17 +27,21 @@
           <span>FinanzaVista</span>
         </div>
 
-        <nav class="nav" aria-label="Navegación principal">
-          <a href="#overview">Resumen</a>
-          <a href="#indices-heading">Índices</a>
-          <a href="#monedas">Monedas</a>
-          <a href="#analisis">Análisis</a>
-          <a href="#noticias">Noticias</a>
-        </nav>
+         <nav class="nav" aria-label="Navegación principal">
+           <a href="#overview">Resumen</a>
+           <a href="#indices-heading">Índices</a>
+           <a href="#monedas">Monedas</a>
+           <a href="#analisis">Análisis</a>
+           <a href="#noticias">Noticias</a>
+         </nav>
 
-        <div class="logoDev">
-          <img alt = "Logo del desarrollador" src="/devLogo.jpg">
-        </div>
+         <button id="btnRefresh" class="btn btn-ghost btn-refresh" type="button" aria-label="Actualizar datos (limpia caché y recarga)">
+           <span class="refresh-text">Actualizar</span>
+         </button>
+
+         <div class="logoDev">
+           <img alt = "Logo del desarrollador" src="/devLogo.jpg">
+         </div>
       </div>
     </header>
 
@@ -52,7 +56,7 @@
           </p>
 
           <div class="hero-actions">
-            
+
              <button id="btnContacto" class="btn btn-primary" type="button">
   Contactar
 </button>
@@ -103,7 +107,7 @@
 </div>
           </div>
 
-          <div class="mini-stats" aria-label="Resumen rápido de mercados">
+          <div class="mini-stats" id="miniStats" aria-label="Resumen rápido de mercados">
             <div class="mini-card">
               <div class="mini-label">Capitalización</div>
               <div class="mini-value positive">+1.42%</div>
@@ -170,7 +174,7 @@
         </section>
 
         <section
-  class="panel section-panel companies-panel"
+  class="panel section-panel companies-market-panel"
   id="empresas"
   aria-labelledby="companies-heading"
 >
@@ -202,7 +206,7 @@
           <section class="panel section-panel" aria-labelledby="indices-heading">
             <div class="section-header">
               <h2 id="indices-heading">Índices principales</h2>
-              <span class="section-chip">Actualizado 09:42</span>
+              <span class="section-chip" id="actualizadoIndices">Actualizado —:—</span>
             </div>
 
             <table class="market-table" aria-label="Tabla de índices principales">
@@ -221,14 +225,14 @@
           </section>
 
           <aside class="info-stack" aria-label="Lista de seguimiento y noticias rápidas">
-        
+
 
             <section class="panel section-panel" aria-labelledby="news-heading" id="noticias">
               <div class="section-header">
                 <h2 id="news-heading">Noticias</h2>
                 <span class="section-chip">Mercado</span>
               </div>
-              <ul class="news-list" id="newsList"></ul>
+              <div class="news-list" id="newsList"></div>
             </section>
           </aside>
         </div>
@@ -297,7 +301,7 @@
           </div>
 
           <div class="chart-panel">
-          
+
             <canvas id="comparisonChart" width="1500" height="320" aria-label="Gráfico de Riesgo País de los ultimos 12 meses"></canvas>
           </div>
         </section>

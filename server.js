@@ -8,10 +8,43 @@ app.use(express.static("public"));
 
 
 
+app.get("/api/noticias", async (req, res) => {
+    try {
+        const apiKey = process.env.FINNHUB_API_KEY;
+
+        if (!apiKey) {
+            return res.status(400).json({
+                error: "Falta FINNHUB_API_KEY en el archivo .env"
+            });
+        }
+
+        const response = await fetch(
+            `https://finnhub.io/api/v1/news?category=general&token=${apiKey}`
+        );
+
+        if (!response.ok) {
+            throw new Error(`Finnhub HTTP ${response.status}`);
+        }
+
+        const noticias = await response.json();
+
+        console.log("✅ Datos recibidos de Finnhub (noticias)");
+        res.json(noticias);
+
+    } catch (error) {
+        console.error("❌ Error con Finnhub:", error.message);
+
+        res.status(500).json({
+            error: "No se pudieron obtener las noticias",
+            details: error.message
+        });
+    }
+});
+
 app.get("/api/indices", async (req, res) => {
     try {
         console.log("API Key:", process.env.SERPAPI_API_KEY ? "✅ Configurada" : "❌ NO configurada");
-        
+
         const json = await getJson({
             engine: "google_finance_markets",
             trend: "indexes",
@@ -35,24 +68,24 @@ app.get("/api/indices", async (req, res) => {
 app.get("/api/cryptos", async (req, res) => {
     try {
         console.log("Trayendo criptomonedas desde CoinGecko...");
-        
+
         const response = await fetch(
             'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,cardano,solana,ripple&vs_currencies=usd&include_24hr_change=true'
         );
-        
+
         if (!response.ok) {
             throw new Error(`CoinGecko HTTP ${response.status}`);
         }
 
         const jsonData = await response.json();
-        
+
         // Transformar la respuesta a un formato similar al que espera el frontend
         const cryptos = Object.entries(jsonData).map(([key, value]) => ({
             name: key.charAt(0).toUpperCase() + key.slice(1),
             current_price: value.usd,
             price_change_percentage_24h: value.usd_24h_change
         }));
-        
+
         console.log("✅ Datos recibidos de CoinGecko (cryptos)");
         res.json(cryptos);
 
