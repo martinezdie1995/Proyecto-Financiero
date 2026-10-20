@@ -256,7 +256,7 @@ iniciarNoticia();
 async function cargarIndices(forzar = false) {
   try{
     const datos = await obtenerConCache("indices", async () => {
-      const respuesta = await fetch("http://localhost:3000/api/indices");
+      const respuesta = await fetch("/api/indices");
       if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
       return respuesta.json();
     }, undefined, forzar);
@@ -327,7 +327,7 @@ iniciarIndices();
 async function cargarCriptos(forzar = false) {
   try {
     const datos = await obtenerConCache("criptos", async () => {
-      const respuesta = await fetch("http://localhost:3000/api/cryptos");
+      const respuesta = await fetch("/api/cryptos");
       if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
       return respuesta.json();
     }, undefined, forzar);
@@ -394,7 +394,7 @@ iniciarCriptos();
 async function cargarDivisas(forzar = false) {
   try {
     const datos = await obtenerConCache("divisas", async () => {
-      const respuesta = await fetch("http://localhost:3000/api/forex");
+      const respuesta = await fetch("/api/forex");
       if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
       return respuesta.json();
     }, undefined, forzar);

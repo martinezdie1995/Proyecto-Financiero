@@ -1,7 +1,7 @@
 ///Noticias
 async function cargarNoticias() {
     try {
-    const respuesta = await fetch("https://finnhub.io/api/v1/news?category=general&token=da11499r01qo0t0kl48gda11499r01qo0t0kl490");
+    const respuesta = await fetch("/api/noticias");
     const datos = await respuesta.json();
 return datos;
     

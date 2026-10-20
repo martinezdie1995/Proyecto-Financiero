@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: proyecto-financiero
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: FINNHUB_API_KEY
+        sync: false
+      - key: SERPAPI_API_KEY
+        sync: false
+      - key: EXCHANGE_RATE_API_KEY
+        sync: false
+      - key: API_KEY
+        sync: false
+      - key: MARKETSTACK_API_KEY
+        sync: false
