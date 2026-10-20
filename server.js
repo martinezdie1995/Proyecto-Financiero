@@ -1,11 +1,11 @@
 require("dotenv").config();
 const express = require("express");
+const path = require("path");
 const { getJson } = require("serpapi");
 
 const app = express();
 
-app.use(express.static("public"));
-
+app.use(express.static(path.join(__dirname, "public")));
 
 
 app.get("/api/noticias", async (req, res) => {
@@ -258,8 +258,9 @@ app.get("/api/empresas", async (req, res) => {
 });
 
 
-app.listen(3000, () => {
-    console.log("Servidor funcionando en http://localhost:3000");
-});
+const port = process.env.PORT || 3000;
 
+app.listen(port, () => {
+    console.log(`Servidor funcionando en el puerto ${port}`);
+});
 
